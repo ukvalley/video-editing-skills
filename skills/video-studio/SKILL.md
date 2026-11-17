@@ -23,6 +23,7 @@ scripts) lives in **`video-editor-pro`** — every specialist below builds on it
 | Footage → many paid-ad creatives (hooks × bodies × CTAs, 9:16 / 4:5 / 1:1) for Meta/YouTube | `ad-creative-variants` |
 | Song + clips/photos, no speech (car delivery, wedding, festival, family, travel, aftermovie) | `cinematic-beat-reel` (studio pipeline) or `cinematic-reel` |
 | Thumbnail, Reels cover, YouTube A/B thumbnails | `thumbnail-designer` |
+| **Design thinking** for any talking-head / tips reel: phrase = page, key-word typography, signature transitions, full-screen cut-aways, ambient detailing, SFX density, retention rules | `video-editor-pro/references/kinetic-reel-design.md` |
 | Anything else (trim, fix audio, re-time, convert, caption a file) | `video-editor-pro` directly |
 
 A job can chain skills: podcast → `podcast-editor` → `long-to-shorts` → `thumbnail-designer`. Say which skills you'll use in one line, then go.
@@ -87,3 +88,9 @@ Free local transcription: `whisper-cli -m ~/.cache/whisper-cpp/ggml-medium.bin -
   episode is Public (Private links show "video unavailable").
 - Posting kit per video in `edit/posting_kit.md` (Instagram caption + hashtags + alt text + comment-to-DM keyword,
   YouTube title/description/tags, LinkedIn text). Links in Shorts descriptions aren't clickable: pin a comment.
+
+## Keeping these skills current
+Whenever the user gives feedback, a learning, a reference video or a new preference about editing: write it into the right
+skill file (design → `video-editor-pro/references/kinetic-reel-design.md`; feedback → `lessons-and-feedback.md`; pipeline changes →
+the specialist SKILL.md), then sync the changed skills and reusable `toolkit/` code into your skills repo, commit and push.
+Keep the public copy generic: no client names, client footage, logos, private paths or keys.

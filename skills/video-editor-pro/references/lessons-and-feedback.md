@@ -40,3 +40,16 @@
 - DJI / iPhone files repeat the video stream inside a stream group: take the FIRST line of ffprobe csv output.
 - `qc.py --lufs -11` for deliberate talking-head masters; `--tp -2.2` keeps AAC under −1 dBTP at −11 LUFS.
 - Burned-in text in someone else's master: `podcast-editor/scripts/detect_baked.py` (yellow + dark-gradient modes); re-run on the final.
+
+## Personal-brand tips reels (Nov 2026) — full rules in kinetic-reel-design.md
+- A first pass with only 3D effects was called "very basic": the fix was word-synced paper pictograms (`studio/toolkit/uk_paper.py`,
+  `uk_paper_kit.py`) + a finishing layer (`uk_v3.py`: punch-ins on key words, word-pop captions, line-change transitions, grade).
+- "I'm continuously seeing my face": add full-screen cut-aways (`PK.big`, `PK.numcut`, `tiers`, `bars`, `stairs`, `calc`) —
+  ~60–70 % speaker, 4–8 cuts per 25–30 s, 1.2–4 s each, an early cut-away within ~5 s.
+- Static cards on paper looked plain: give every full screen ambient detailing (lead dot + trail, sparkles, coins, brush ring,
+  splash, ghost shapes, hand-written notes — `_deco` in uk_paper_kit).
+- Hook card in the first second, count-up numbers, thin progress bar on top, "Save karo" end line.
+- Elements come and go in 1–3 s; a number stuck on screen for 6 s was disliked.
+- Covers from the normal frame with eyes to camera (never a cut-out). Check who presents before branding the end card.
+- YouTube Studio automation: fill SEO + upload the vertical cover via the hidden `file-loader` input; publish drafts via Edit draft →
+  Visibility → Public, and wait 30–60 s between publishes (rapid automation triggered "Something went wrong").

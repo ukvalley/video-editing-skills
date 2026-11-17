@@ -115,3 +115,6 @@ Always deliver a 1–2 line summary: what was cut, what the audio chain was, wha
 `assets/example_edit.json` is a complete EDL showing every feature — copy it as a starting point.
 
 Scripts are the fast path; when they don't fit, write the ffmpeg command yourself using the references, test it on a 10-second excerpt (`-t 10`) first, then run on the full file.
+
+
+For any talking-head / tips reel, start with **`references/kinetic-reel-design.md`** (design thinking + the feedback rules behind it).

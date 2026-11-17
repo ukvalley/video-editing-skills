@@ -45,3 +45,14 @@ Full treatment unasked: premium grade, B-roll-style data graphics synced to word
 
 ## Thumbnails (always)
 With every export (and alongside every preview) make `exports/vN_cover_reels_1080x1920.jpg` (all text inside the centre 1080x1440 = Instagram 3:4 grid crop) and `exports/vN_thumb_youtube_1280x720.jpg` from the sharpest full-res photo/frame, graded like the video, bold Montserrat Black title + brand-yellow highlight + real logo. Use the `thumbnail-designer` skill.
+
+## Engaging tips-reel recipe (Nov 2026)
+Read `video-editor-pro/references/kinetic-reel-design.md` first (design thinking + the feedback rules behind it).
+1. Scribe each raw file (`video-studio/scripts/eleven.py stt raw.MP4 work/scribe.json --lang hin`), write `edit/build_keeps.py`
+   (romanised phrases with phrase ids + DROP_IDX word ranges for retakes) → `studio/toolkit/uk_keeps.py` → `keep_render.py` base →
+   `person_matte.py` → `track.py face/hands`.
+2. `edit/compose.py`: `uk_gold` + `fx3d` + `uk_v3.enable(..., progress=True)` + `uk_paper_kit` scenes: `hook()` (2-line hook card),
+   `tag()`/`bignum()` stickers, full-screen `big()`/`numcut()` pictogram cut-aways, `tiers`, `bars`, `stairs`, `calc`, `grid`, `flow`,
+   `bundle`, `scale`, `vs`, `chat` — times from `w(word, n, pid)` (n counts from 1). Covers: `uk_gold_cover.py`.
+3. Audit: speaker % and screen spacing, dead time inside each full screen (gap ≤ 1.6 s), SFX peak sync, dense frame strips.
+4. Preview 540p → OK → 1080p finals (pre-limit, normalize −11 LUFS / −2.2 dBTP, AAC 320k, qc PASS) → covers → one delivery folder.

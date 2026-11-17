@@ -9,3 +9,7 @@ studio/projects/*/
 *.mov
 *.mp4
 !profile/**/*.mp4
+
+# macOS resource forks (exFAT drives) and local-only reference stills
+._*
+skills/video-editor-pro/references/reference-styles/
