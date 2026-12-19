@@ -5,7 +5,7 @@ render scale (0.5 = preview), and `X.S` is that scale. Time `t` is absolute seco
 
 ## toolkit/explainer.py (`X`)
 - Colours: `X.TVA`, `X.TVB` (brand gradient pair), `X.INK`, `X.MUTE`, `X.RED`, `X.GRN`, `X.AMB`, `X.WHITE`, `X.ACC3`.
-  `X.brand(a, b, ink, mute, accent3, bg, orbs)` re-colours everything. Defaults are violet→blue.
+  `X.brand(a, b, ink, mute, accent3, bg, orbs)` re-colours everything. Defaults are TeleValley's.
 - Easing: `prog(t, t0, d)`, `out_cubic`, `in_cubic`, `inout`, `out_back`, `out_expo`, `lerp`, `clip`,
   `life(t, t0, t1, din, dout)` → (k_in 0..1, alpha 0..1).
 - Sprites (cached): `text(s, size, weight, color, track, grad)`. The weights are black/xbold (Montserrat) and

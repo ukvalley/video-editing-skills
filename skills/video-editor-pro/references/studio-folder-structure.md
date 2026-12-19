@@ -11,13 +11,13 @@ All of the user's videos live in ONE studio. Shared things are reused, never cop
 ├── assets/                 SHARED by every video
 │   ├── brand/
 │   │   ├── brand.json        colours, fonts, caption/title style, audio levels, zoom alternation, logo
-│   │   ├── logo_*.png        your logo (rebuild crisp with toolkit/upscale_logo.py)
-│   │   └── <client>/         client brand kit: logo_full/mark/word/white/stacked, phone_*/laptop mockups, scr_*/web_* screenshots
+│   │   ├── logo_*.png        Growth Valley logo (rebuild crisp with toolkit/upscale_logo.py)
+│   │   └── televalley/       client brand kit: logo_full/mark/word/white/stacked, phone_*/laptop mockups, scr_*/web_* screenshots
 │   ├── fonts/                Montserrat-Black / ExtraBold (+ system Optima used for cinematic titles)
 │   ├── luts/
 │   │   ├── looks.json        named grades: warm_clean, premium_cinematic (+ "finish" recipe)
 │   │   └── depth_mask_1080x1920.png   edge-blur mask used by the finish pass
-│   ├── music/                underscore_100bpm.wav, tech_underscore_105bpm.wav (generated; README lists BPM)
+│   ├── music/                gv_underscore_100bpm.wav, tech_underscore_105bpm.wav (generated; README lists BPM)
 │   ├── sfx/                  ~22 wavs: whoosh/_fast/_long, swish, swipe_up, pop, tick, ding, success, coins, impact,
 │   │                         boom_hit, sub_drop, riser, reverse_swell, tension_drone, glitch, buzz, notification,
 │   │                         ui_click, typing, shutter (README has levels). Same filename = drop-in upgrade.

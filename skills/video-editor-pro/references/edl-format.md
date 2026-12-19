@@ -57,7 +57,7 @@ All times are seconds (floats). Timeline time = output time; clip time = time wi
      "anim": "slide_up",                                         // none|fade|slide_up|slide_left|pop
      "box": true, "font": "/optional/other.ttf", "shadow": true, "stagger": 0}
   ],
-  "lower_thirds": [ {"name": "Your Name", "role": "Founder, Your Company", "at": 1.0, "duration": 4.0} ],
+  "lower_thirds": [ {"name": "Umesh", "role": "Founder, Growth Valley", "at": 1.0, "duration": 4.0} ],
   "images": [ {"file": "logo.png", "at": 0, "duration": 0, "x": "W-w-40", "y": "40", "scale": 0.12, "opacity": 0.75, "anim": "fade"} ],
                                                    // duration 0 = whole timeline; scale = fraction of output width
   "captions": "captions.ass",                      // .ass or .srt, burned last

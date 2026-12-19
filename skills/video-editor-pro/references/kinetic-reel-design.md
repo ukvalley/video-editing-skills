@@ -74,7 +74,7 @@ bed under the voice. Every visual event has a sound; no sound without a visual e
 - Audit every render before sending: frame strips + SFX sync check + dead-time check of each full screen
   (no gap > 1.6 s without a new element).
 - Covers/thumbnails from the normal frame (never a cut-out), eyes to camera.
-- Check who is presenting (some reels have a second presenter, see memory) before branding the end card and covers.
+- Check who is presenting (some reels have a second presenter) before branding the end card and covers.
 - YouTube Studio automation: go slowly (≥30–60 s between publishes) — rapid clicks trigger "Something went wrong".
 
 ---------------------------------------------------------------------------------------------------------------------

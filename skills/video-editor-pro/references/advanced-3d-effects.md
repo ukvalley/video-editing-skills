@@ -3,7 +3,7 @@
 20 effects the user asked for (2026-11-14), built on the studio reel engine `toolkit/uk_gold.py` (+ `uk_mg.py` diagrams).
 Pure Pillow + numpy (no After Effects): a virtual camera (`proj`, focal 1100, z=0 = speaker plane), perspective-correct card
 warping (`card3d`), back-to-front depth sorting, and the person matte (`work/matte.mov`, scripts/person_matte.py) so graphics
-can pass BEHIND the speaker. Tested on real talking-head footage, each effect in its own window.
+can pass BEHIND the speaker. Tested on real footage: `projects/<project>` (each effect in its own window).
 
 ## Wiring
 ```python

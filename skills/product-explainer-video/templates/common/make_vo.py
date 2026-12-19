@@ -6,7 +6,7 @@
 
 vo_lines keys: voice {eleven_id, eleven_model, say_voice, say_rate, speed?, settings?}, gap, total? (fixed-length spot,
 e.g. 30.0: the end card is padded to exactly that length and the script fails if the VO runs over), pronounce?
-({"Acme": "Ack me"}: applied to lines without their own "say"), scenes [{id, pre, post, gap?, lines}].
+({"TeleValley": "Tele Valley"}: applied to lines without their own "say"), scenes [{id, pre, post, gap?, lines}].
 A line is a string or {text, say?, head?}: text = on-screen words / animation anchors, say = what the voice reads.
 ElevenLabs output is mp3_44100_128 (works on the Starter plan; 192k needs Creator). Lines are cached in work/vo/<backend>/,
 so re-running after a script edit only pays for the changed lines.

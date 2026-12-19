@@ -17,7 +17,6 @@
   with a small offset) and crossfades the overlaps, so the result stays sample-locked to the video.
 """
 import argparse, base64, hashlib, json, os, subprocess, sys, tempfile, uuid, urllib.request, urllib.error
-STUDIO = os.environ.get("VIDEO_STUDIO", os.path.expanduser("~/video-editing"))
 import numpy as np
 
 API = "https://api.elevenlabs.io"
@@ -28,7 +27,7 @@ SR = 48000
 def key():
     k = os.environ.get("ELEVENLABS_API_KEY")
     if not k:
-        env = os.path.join(STUDIO, ".env")
+        env = os.path.expanduser("~/video-editing/.env")
         if os.path.exists(env):
             for line in open(env):
                 if line.startswith("ELEVENLABS_API_KEY="):

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Master + export one render (work/mix_*.mov from render.py) to the deliverable specs proven on real client deliveries.
+# Master + export one render (work/mix_*.mov from render.py) to the deliverable specs proven on TeleValley.
 #
 #   deliver.sh <project_dir> <work/mix_XXX.mov> <export_name> youtube|reels|tv
 #

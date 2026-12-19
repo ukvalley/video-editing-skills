@@ -11,11 +11,10 @@ frame renders on its own (stills, previews, resumable chunks). Helpers: easing (
 counter(), logo(), stagger(), wipe(). --alpha writes ProRes 4444 with transparency to overlay on footage; else H.264 CRF 14.
 """
 import argparse, math, os, subprocess, sys
-STUDIO = os.environ.get("VIDEO_STUDIO", os.path.expanduser("~/video-editing"))
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-FONTS = os.path.join(STUDIO, "assets/fonts")
+FONTS = os.path.expanduser("~/video-editing/assets/fonts")
 F = {"black": f"{FONTS}/Montserrat-Black.ttf", "xbold": f"{FONTS}/Montserrat-ExtraBold.ttf",
      "anton": f"{FONTS}/Anton-Regular.ttf", "hand": f"{FONTS}/Caveat-VF.ttf", "deva": f"{FONTS}/NotoSansDevanagari-VF.ttf"}
 _fc = {}
@@ -149,8 +148,8 @@ def demo(c):
     if k > 0:
         bar = pill(c, 640, 120, (255, 199, 0, 255), r=18)
         c.paste(wipe(bar, k), c.S(120), c.H - c.S(200), 1, "lm")
-        c.paste(text(c, "Your Name", 50, "black", (12, 12, 14)), c.S(150), c.H - c.S(215), oc(p(t, 3.6, 0.3)), "lm")
-        c.paste(text(c, "FOUNDER, YOUR COMPANY", 26, "xbold", (40, 40, 44), track=3), c.S(150), c.H - c.S(165), oc(p(t, 3.7, 0.3)), "lm")
+        c.paste(text(c, "Umesh Khivasara", 50, "black", (12, 12, 14)), c.S(150), c.H - c.S(215), oc(p(t, 3.6, 0.3)), "lm")
+        c.paste(text(c, "FOUNDER, GROWTH VALLEY", 26, "xbold", (40, 40, 44), track=3), c.S(150), c.H - c.S(165), oc(p(t, 3.7, 0.3)), "lm")
 
 
 if __name__ == "__main__":

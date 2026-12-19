@@ -7,7 +7,7 @@ description: Design and render standalone motion graphics with code (Pillow fram
 
 Read `video-studio` first. Engine for this skill: `~/.claude/skills/motion-graphics/scripts/mg.py` (copy into the project's `edit/`).
 Bigger existing engines to reuse when they fit: `toolkit/explainer.py` + `explainer_kit.py` (SaaS scenes, sprites, kinetic type),
-`toolkit/gfx*.py` (reel/podcast graphics). Remotion (`npx create-video@latest`,
+`toolkit/gv_paper.py` (Growth Valley flat paper look), `toolkit/gfx*.py` (reel/podcast graphics). Remotion (`npx create-video@latest`,
 node 22 is installed) when the user asks for it or the piece is HTML/CSS-native (web UI, SVG, Lottie); then render in resumable chunks.
 
 ## Workflow
@@ -26,13 +26,13 @@ node 22 is installed) when the user asks for it or the piece is HTML/CSS-native 
 - **Stagger** related elements 40–120 ms apart (`stagger()`); exit faster than you enter (≈ 60 %); overlap motion — the next thing starts
   before the last settles.
 - **Hierarchy:** one hero element per moment; max 2 typefaces (Montserrat Black/ExtraBold, Anton for numbers, Caveat for handwritten notes,
-  Noto Sans Devanagari for Hindi); 1 accent colour per frame (e.g. brand yellow `#FFC700`).
+  Noto Sans Devanagari for Hindi); 1 accent colour per frame (brand yellow `#FFC700` for Growth Valley).
 - **Readable time:** on-screen text stays ≥ (words × 0.3 s + 0.5 s). Text inside the title-safe 90 % (16:9) or y 260–1100 (9:16 with UI).
 - **Missing glyphs:** Montserrat/Anton have no ★ ✕ ✓ ▍ ↓ and no emoji; they render as empty boxes. Draw them
   (polygon star, two lines for ✕, rectangle cursor) or check `font.getmask(ch).getbbox()` before using a symbol.
 - **Layout from measured widths** (`text().width`), and shrink to fit — never fixed x steps (words overlap at other lengths/languages).
 - **Depth & life:** subtle background drift/parallax, grain 2–4 %, light sweep across logos, motion-blur-like smear on fast moves
-  (draw 3–5 ghost copies at decreasing alpha), shadows only if the brand allows (a flat paper look: no shadows/gradients).
+  (draw 3–5 ghost copies at decreasing alpha), shadows only if the brand allows (Growth Valley paper look: no shadows/gradients).
 - **Crisp:** render at full output resolution (no upscaled plates, no blurred backgrounds — the user rejects them); logos from real
   vector/PNG files (`toolkit/upscale_logo.py` for tiny ones). Look at full-res stills for clipped glyphs (Caveat "?" got cut once).
 - **Sound sells motion:** whoosh on moves, pop on appears, impact/sub-drop on slams, riser into reveals, tick on counters, sheen

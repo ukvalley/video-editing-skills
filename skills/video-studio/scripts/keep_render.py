@@ -11,6 +11,7 @@ keeps.json: {"src": "raw/ep.mp4", "audio": "work/iso.wav"?, "segments": [
     {"in": 40.0,  "out": 44.0,  "src": "raw/camB.mp4"}             # other angle (same timecode base)
 ]}
   "audio": optional replacement audio for the whole source timeline (e.g. ElevenLabs-isolated voice), sample-locked to src.
+--vf: extra filters after the resize (log footage: "scale=in_range=full:in_color_matrix=bt709,format=gbrpf32le,lut3d=X.cube").
 --crops: a face_track.py timeline [{t0,t1,crop:[x,y,w,h]}]; segments without their own crop are split where it changes.
 
 Every segment gets 8 ms audio fades (no clicks at micro-cuts). Intermediates are H.264 CRF 14 + PCM in .mov,
@@ -33,6 +34,10 @@ def probe_size(path):
     o = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
                         "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip()
     w, h = o.splitlines()[0].split(",")[:2]  # DJI/iPhone files repeat the stream inside a stream group
+    rot = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream_side_data=rotation",
+                          "-of", "csv=p=0", path], capture_output=True, text=True).stdout.split()
+    if rot and abs(int(float(rot[0]))) % 180 == 90:   # phone/Sony vertical clips: ffmpeg auto-rotates on decode
+        w, h = h, w
     return int(w), int(h)
 
 
@@ -64,6 +69,7 @@ def main():
     ap.add_argument("--size", default="1920x1080"); ap.add_argument("--fps", type=float, default=25)
     ap.add_argument("--crops"); ap.add_argument("--preview", action="store_true", help="half size, videotoolbox, fast")
     ap.add_argument("--work", default="work/keeps")
+    ap.add_argument("--vf", default="", help="extra filters after the resize, e.g. a log->709 LUT + grade")
     a = ap.parse_args()
     K = json.load(open(a.keeps))
     W, H = map(int, a.size.lower().split("x"))
@@ -94,7 +100,7 @@ def main():
         # fps FIRST: converting 29.97/59.94 sources after the trim added 1-3 frames per piece and the picture drifted
         # 27 s behind the audio over a 14-min podcast. Video is cut to exactly n frames, audio padded/trimmed to n/fps.
         vf = (f"fps={a.fps},crop={int(cw)//2*2}:{int(ch)//2*2}:{int(x)}:{int(y)},scale={W}:{H}:flags=lanczos,"
-              f"format=yuv420p,setsar=1")
+              f"{a.vf + ',' if a.vf else ''}format=yuv420p,setsar=1")
         af = (f"aresample=48000,apad,atrim=0:{d:.6f},afade=t=in:d={FADE},"
               f"afade=t=out:st={max(0, d - FADE):.6f}:d={FADE}")
         part = os.path.join(a.work, f"k{i:04d}.mov")
@@ -112,7 +118,7 @@ def main():
     ff(["-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", a.out])
     total = sum(max(1, round((s["out"] - s["in"]) * a.fps)) / a.fps for s in segs)
     # count real video packets (the container's duration field drifts ~12 ms per piece with hardware encodes)
-    q = lambda *x: subprocess.run(["ffprobe", "-v", "error", *x, "-of", "csv=p=0", a.out], capture_output=True, text=True).stdout.strip()
+    q = lambda *x: (subprocess.run(["ffprobe", "-v", "error", *x, "-of", "csv=p=0", a.out], capture_output=True, text=True).stdout.split() or [""])[0]  # ffmpeg 9 repeats lines for stream groups
     vd = int(q("-count_packets", "-select_streams", "v:0", "-show_entries", "stream=nb_read_packets") or 0) / a.fps
     ad = float(q("-select_streams", "a:0", "-show_entries", "stream=duration") or 0)
     print(f"\nwrote {a.out}: {len(segs)} segments, {total:.2f} s (video {vd:.2f} / audio {ad:.2f})")

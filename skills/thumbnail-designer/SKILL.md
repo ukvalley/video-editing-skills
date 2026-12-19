@@ -14,7 +14,7 @@ python3 $T --src raw/a.mp4 --at 41.2 --title "STOP LOSING *LEADS*" --format cove
 ```
 - Without `--at` it picks the sharpest of 24 frames; better: choose a frame with a strong expression (surprise, pointing, smile) by looking
   at a contact sheet, or use a dedicated photo. `--focus` overrides the detected face position.
-- `*word*` = highlight bar in `--accent` (default brand yellow `FFC700`; client colour from `assets/brand/<client>/brand.json`).
+- `*word*` = highlight bar in `--accent` (Growth Valley `FFC700`; client colour from `assets/brand/<client>/brand.json`).
 - `--variants 3` → `_a/_b/_c` (flipped side, smaller title) for YouTube "Test & compare".
 
 ## What makes a thumbnail work

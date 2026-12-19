@@ -2,12 +2,13 @@
 
 The user's house looks for 9:16 podcast / interview / talking-head clips (added 2026-11-13). Part 1 = what each style is;
 Part 2 = how to build it with the studio tools. Pipelines stay in `long-to-shorts`, `hinglish-talking-head-reel`, `podcast-editor`.
+People-facing version: the user's own style book (ask for the file).
 
 # Part 1 — Style specs
 
 Source files (user's references, Nov 2026): `~/Downloads/aurora-glasses.mp4`, `eclipse-glasses.mp4`, `ribbon-reel.mp4`,
 `video-edit-gold.mp4`, `video-edit-silver.mp4`. All are 9:16 podcast/interview clips (720x1280 refs → we deliver 1080x1920).
-Contact sheets + keyframes of the reference videos are kept locally (not published): build one sheet per reference with `scripts/contact_sheet.sh` and look at it before building a style — the words here describe, the stills decide.
+Contact sheets + keyframes: `references/reference-styles/` (one `<ref>_sheet.jpg` per video, `keyframes_*.png`, `font_test.png`, `test_text_behind_subject.png`). Look at them before building a style — the words here describe, the stills decide.
 
 Measured: integrated loudness −13.8 … −14.4 LUFS, LRA 2.5–3.4 LU (dense, compressed), no silent gaps anywhere (music bed
 runs under all speech). Visual change every 1–2.5 s (cut, graphic entry, title swap or interstitial).
@@ -141,7 +142,7 @@ Use: offer Gold *and* Silver (or a brand colour) from one build by switching the
 ## Picking a style for a new video
 | Content / brand | Style |
 |---|---|
-| Founder / CEO wisdom, money, success, authority (founder talks, sales training) | **Gold** (or Silver for cooler brands) |
+| Founder / CEO wisdom, money, success, authority (Growth Valley talks) | **Gold** (or Silver for cooler brands) |
 | Product launch, tech, AI, hype, fast debate | **Eclipse** |
 | Story, emotion, interview with a guest, documentary feel | **Aurora** |
 | Advice / mindset / productivity, SaaS or creator brand, softer audience | **Ribbon** |

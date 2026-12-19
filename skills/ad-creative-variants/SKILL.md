@@ -1,13 +1,13 @@
 ---
 name: ad-creative-variants
-description: Produce many performance-ad creatives from one shoot or edit for Meta (Facebook/Instagram) and YouTube ads — modular hooks × bodies × CTAs matrix, 9:16 / 4:5 / 1:1 / 16:9 versions with platform safe zones, UGC/talking-head and product-demo styles, burned captions for sound-off, offer/price supers, consistent naming for testing, and a creative test plan. Use when the user says "ad variants", "make 5/10 ad creatives", "hook variations", "test different hooks", "Meta ad creatives from this video", "resize this ad for all placements", or works on paid campaigns for clients.
+description: Produce many performance-ad creatives from one shoot or edit for Meta (Facebook/Instagram) and YouTube ads — modular hooks × bodies × CTAs matrix, 9:16 / 4:5 / 1:1 / 16:9 versions with platform safe zones, UGC/talking-head and product-demo styles, burned captions for sound-off, offer/price supers, consistent naming for testing, and a creative test plan. Use when the user says "ad variants", "make 5/10 ad creatives", "hook variations", "test different hooks", "Meta ad creatives from this video", "resize this ad for all placements", or works on paid campaigns for Growth Valley / Ukvalley clients.
 ---
 
 # Ad creative variants
 
 Read `video-studio` first. Single polished ads come from `hinglish-talking-head-reel` (presenter) or `product-explainer-video` (motion graphics);
 this skill multiplies them for testing. Never invent claims, numbers, prices or guarantees — use only what the client approved
-(e.g. a refund promise only with its conditions caption; no invented numbers).
+(Growth Valley: refund only with its conditions caption; no invented numbers).
 
 ## 1. Plan the matrix (show it before rendering)
 `edit/ads/matrix.json`:
@@ -34,7 +34,7 @@ this skill multiplies them for testing. Never invent claims, numbers, prices or 
 - Master each: −14 LUFS `--tp -1.5`, H.264 high, AAC 320k, faststart; `qc.py --platform reels|feed|youtube`.
 
 ## 3. Name and hand off
-Name: `<client>_<campaign>_<H#>-<B#>-<C#>_<len>s_<format>_v<N>.mp4` (e.g. `acme_leads_H2-B1-C1_30s_9x16_v1.mp4`) in `exports/ads/`.
+Name: `<client>_<campaign>_<H#>-<B#>-<C#>_<len>s_<format>_v<N>.mp4` (e.g. `gv_leads_H2-B1-C1_30s_9x16_v1.mp4`) in `exports/ads/`.
 Give the user a table (file, hook text, length, format) and a test plan: which ad set gets which combos, run ≥ 3–5 days or ~50 conversions
 per variant before calling a winner, judge hooks on thumb-stop (3-s view rate) and hold rate, bodies on CTR/CPA. Covers/thumbnails for
 YouTube via `thumbnail-designer`.

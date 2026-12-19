@@ -1,12 +1,13 @@
 ---
 name: course-video
-description: Turn slides, a PDF deck, course notes or a webinar outline into a long-form narrated training/course video (10–60 min, 16:9) — script per slide, ElevenLabs narration with word timings (Prem / Indian-English voices), each slide built up part-by-part on spoken cues with an easing camera, push transitions, progress bar and chapter markers, ducked music bed, light SFX, YouTube chapters and lesson splits. Use when the user says "make a course video", "training video from this PDF/deck", "narrate these slides", "lesson/module video", or gives a deck and wants a long educational video ("normal editing, not heavy motion graphics").
+description: Turn slides, a PDF deck, course notes or a webinar outline into a long-form narrated training/course video (10–60 min, 16:9) — script per slide, ElevenLabs narration with word timings (Prem / Indian-English voices), each slide built up part-by-part on spoken cues with an easing camera, push transitions, progress bar and chapter markers, ducked music bed, light SFX, YouTube chapters and lesson splits. Use when the user says "make a course video", "training video from this PDF/deck", "narrate these slides", "lesson/module video", "Growth Valley course part N", or gives a deck and wants a long educational video ("normal editing, not heavy motion graphics").
 ---
 
 # Course / training video from slides
 
-Read `video-studio` first. Proven on a 22-min marketing course built from a PDF deck (the brief was "normal editing, not heavy motion graphics",
-Indian-English male voice). Rebuild it with the structure below: `edit/course.py`, `render.py`, `mix.py`.
+Read `video-studio` first. Proven on the Growth Valley "Low-Ticket Performance Playbook" course (22 min, 2026-10-20; the user asked for
+"normal editing, not heavy motion graphics", Indian-English male voice). That project's `edit/course.py`, `render.py`, `mix.py` are on
+the external drive — copy them if it's mounted; otherwise rebuild with the structure below.
 
 ## Pipeline
 1. **Slides → images:** `pdftoppm -r 200 -png raw/deck.pdf work/slides/p` (or export PPTX/Keynote to PDF first). Look at every page.

@@ -1,6 +1,6 @@
 ---
 name: video-editor-pro
-description: Professional-grade video editing and post-production on macOS using ffmpeg and bundled scripts — cutting, pacing, transitions, sound design, music/beat sync, speed ramping, color grading, captions, motion text and platform delivery. Use this skill whenever the user wants to edit, cut, trim, assemble, stitch, polish, re-time, caption, grade, mix, master or export a video, add transitions, sound effects, music, voiceover ducking, slow-motion, speed ramps, B-roll, intros/outros, or make a reel/short/YouTube video/ad/vlog/trailer/montage — even if they just say "make this look professional", "edit this like a pro", "fix the audio", "sync this to the beat" or mention Premiere/After Effects/DaVinci/CapCut-style results. Also use for analysing footage (scene cuts, silences, loudness, beats) and for building reusable edit pipelines.
+description: Professional-grade video editing and post-production on macOS using ffmpeg and bundled scripts — cutting, pacing, transitions, sound design, music/beat sync, speed ramping, color grading, captions, motion text and platform delivery. Use this skill whenever the user wants to edit, cut, trim, assemble, stitch, polish, re-time, caption, grade, mix, master or export a video, add transitions, sound effects, music, voiceover ducking, slow-motion, speed ramps, B-roll, intros/outros, or make a reel/short/YouTube video/ad/vlog/trailer/montage — even if they just say "make this look professional", "edit this like a pro", "fix the audio", "sync this to the beat" or mention Premiere/After Effects/DaVinci/CapCut-style results. Also use for analysing footage (scene cuts, silences, loudness, beats) and for building reusable edit pipelines. Holds the user's 5 reference styles for podcast/talking-head shorts — GOLD, SILVER, ECLIPSE, AURORA, RIBBON (text behind the speaker's head, sans + italic-serif key words, counter/chart/UI-card interstitials, blur dissolves); use them when the user names a style, says "like my reference videos", "text behind head", or edits any podcast/talking-head short.
 ---
 
 # Video Editor Pro
@@ -63,6 +63,18 @@ Read `references/color-and-look.md`. Order of operations: conform → exposure/w
 ### 7. Text, captions and motion graphics
 Read `references/text-and-captions.md`. Burn-in captions via ASS subtitles (animated word-by-word "karaoke" style for shorts), lower-thirds with eased slide-ins, animated titles via `drawtext` expressions, safe areas per platform, and Whisper-driven auto-captions with manual correction.
 
+### 7b. The user's reference styles (GOLD · SILVER · ECLIPSE · AURORA · RIBBON)
+For any talking-head / tips reel, start with **`references/kinetic-reel-design.md`** (design thinking: phrase = page, key-word typography, signature transition, full-screen cut-aways, ambient detailing, SFX density, and every rule the user has given). For any podcast / interview / talking-head short, the look comes from **`references/reference-styles.md`** (full spec per style +
+build recipes) and the stills in `references/reference-styles/`. Default GOLD when the user doesn't name one.
+- **GOLD**: black & gold; giant gold metallic keyword behind the head (Anton); caps sans captions + big gold Playfair italic key word; counters, exponential curve, UI card, node chips on charcoal fluted panels.
+- **SILVER**: GOLD's exact build with chrome text + cyan accents (any brand colour works the same way).
+- **ECLIPSE**: neon-blue scrolling marquee behind the head, chartreuse highlighter tape, pill captions with blue italic key word, glitch/whip cuts every ~1.2 s.
+- **AURORA**: speaker cut out with warm gold rim glow over blurred bg; serif-italic headline at top; uppercase pill captions with gold key word; statement card over blurred B-roll.
+- **RIBBON**: violet world, glowing 3D ribbon around the speaker, frosted UI cards with ticks, search-bar typing, heavy-blur transitions.
+Shared grammar: headline tier (the idea) + word-by-word caption tier; Inter Display + Playfair Display italic (both in `~/video-editing/assets/fonts`);
+an interstitial every 6–12 s; a visual change every 1–2.5 s; music bed throughout; −14 LUFS. Person matte for text-behind-subject:
+`~/.claude/skills/video-studio/scripts/person_matte.py`.
+
 ### 8. Deliver and verify
 Read `references/delivery.md` for per-platform specs (YouTube, Instagram Reels/Feed, TikTok, LinkedIn, X, broadcast, client review). Encode the master, then run `python3 scripts/qc.py <output> --platform youtube` which checks resolution, fps, loudness, true peak, black frames, duration and codec against the target. Fix anything flagged before calling it done.
 
@@ -95,6 +107,7 @@ Always deliver a 1–2 line summary: what was cut, what the audio chain was, wha
 | `references/ffmpeg-cheatsheet.md` | Tested one-liners for common operations |
 | `references/studio-folder-structure.md` | Working inside ~/video-editing: where everything lives |
 | `references/lessons-and-feedback.md` | User preferences + gotchas learned from past reels |
+| `references/reference-styles.md` | The user's GOLD / SILVER / ECLIPSE / AURORA / RIBBON looks: spec, stills, build recipes |
 
 ## Scripts (run with `python3` or `bash`; all print `--help`)
 
@@ -117,4 +130,5 @@ Always deliver a 1–2 line summary: what was cut, what the audio chain was, wha
 Scripts are the fast path; when they don't fit, write the ffmpeg command yourself using the references, test it on a 10-second excerpt (`-t 10`) first, then run on the full file.
 
 
-For any talking-head / tips reel, start with **`references/kinetic-reel-design.md`** (design thinking + the feedback rules behind it).
+## Advanced 3D effects
+See `references/advanced-3d-effects.md`: 20 tested effects (orbiting cards, carousel, floating UI, 3D text behind / wrap, motion tracking, hand interaction, fly-through, parallax, glassmorphism, card flip, explode & assemble, 3D funnel / flowchart / graph, object masking, infinite zoom, 3D split screen, 3D kinetic type, freeze frame + graphics) in `toolkit/fx3d.py`, with a when-to-use table.

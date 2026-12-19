@@ -5,7 +5,7 @@ description: Build music-only cinematic reels (no speech) from phone clips and p
 
 # Cinematic beat-synced reel
 
-Companion to `video-editor-pro` (read `references/studio-folder-structure.md`, `lessons-and-feedback.md`). Reference: `projects/2026-10-16_car-delivery-cinematic-reel` (22.7 s, 97 BPM, 19 shots, v1→v3).
+Companion to `video-editor-pro` (read `references/studio-folder-structure.md`, `lessons-and-feedback.md`). Reference: `projects/<project>` (22.7 s, 97 BPM, 19 shots, v1→v3).
 
 ## Folder structure
 ```
@@ -29,4 +29,4 @@ projects/YYYY-MM-DD_<slug>/
 Bold Optima-style titles with a strong gradient/shadow – faint titles were rejected (v1→v2). Keep text inside safe margins (v3). Put end-card text over plain areas (e.g. roof) so faces/number plates stay clear. Typical end card: WELCOME HOME / FAMILY NAME / DELIVERY DAY.
 
 ## Thumbnails (always, user request 2026-10-16)
-With every export (and alongside every preview) make `exports/vN_cover_reels_1080x1920.jpg` (all text inside the centre 1080x1440 = Instagram 3:4 grid crop) and `exports/vN_thumb_youtube_1280x720.jpg` from the sharpest full-res photo/frame, graded like the video, bold Montserrat Black title + brand-yellow highlight + real logo. Use the `thumbnail-designer` skill.
+With every export (and alongside every preview) make `exports/vN_cover_reels_1080x1920.jpg` (all text inside the centre 1080x1440 = Instagram 3:4 grid crop) and `exports/vN_thumb_youtube_1280x720.jpg` from the sharpest full-res photo/frame, graded like the video, bold Montserrat Black title + brand-yellow highlight + real logo. Reference: `projects/<project>/edit/thumbnails.py`.

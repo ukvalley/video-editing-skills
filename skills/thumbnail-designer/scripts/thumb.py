@@ -12,11 +12,10 @@ centre 1080x1440 = Instagram 3:4 grid crop) | square (1080x1080). *word* = accen
 --focus: horizontal centre of the subject (0..1) for the crop; defaults to the face found by face_track's Vision binary.
 """
 import argparse, json, os, re, subprocess, tempfile
-STUDIO = os.environ.get("VIDEO_STUDIO", os.path.expanduser("~/video-editing"))
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
-FONTS = os.path.join(STUDIO, "assets/fonts")
+FONTS = os.path.expanduser("~/video-editing/assets/fonts")
 BLACK, XBOLD = f"{FONTS}/Montserrat-Black.ttf", f"{FONTS}/Montserrat-ExtraBold.ttf"
 FACES = os.path.expanduser("~/.cache/vstudio/faces")
 SIZES = {"youtube": (1280, 720), "cover": (1080, 1920), "square": (1080, 1080)}

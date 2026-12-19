@@ -1,13 +1,13 @@
 ---
 name: podcast-editor
-description: Edit podcasts, interviews and panel talks (Hindi/Hinglish/English, 1–3 cameras or a baked split-screen) into a premium 16:9 YouTube episode — ElevenLabs voice isolation for bad mics/echo, Scribe verbatim transcript, automatic filler/stutter/false-start/long-pause removal with a reviewable cut report, auto multicam (speaker close-ups, punch-ins hiding jump cuts), cold-open teaser, chapter cards, lower thirds, keyword pops, B-roll cards (toolkit/gfx_podcast.py), music bed, −14/−16 LUFS master, chapters + thumbnail. Use when the user gives a podcast/interview/conversation recording, says "edit this podcast", "Ranveer/BeerBiceps-style edit", "recut this episode", "remove fillers/umm", "fix the podcast audio".
+description: Edit podcasts, interviews and panel talks (Hindi/Hinglish/English, 1–3 cameras or a baked split-screen) into a premium 16:9 YouTube episode — ElevenLabs voice isolation for bad mics/echo, Scribe verbatim transcript, automatic filler/stutter/false-start/long-pause removal with a reviewable cut report, auto multicam (speaker close-ups, punch-ins hiding jump cuts), cold-open teaser, chapter cards, lower thirds, keyword pops, B-roll cards (toolkit/gfx_podcast.py), music bed, −14/−16 LUFS master, chapters + thumbnail. Use when the user gives a podcast/interview/conversation recording, says "edit this podcast", "Ranveer/BeerBiceps-style edit", "recut this episode", "remove fillers/umm", "fix the podcast audio", or names a show
 ---
 
 # Podcast editor (16:9 episode)
 
 Read `video-studio` (router + shared rules/scripts) and `video-editor-pro/references/sound-design.md`. Shared scripts:
 `V=~/.claude/skills/video-studio/scripts`, this skill's: `P=~/.claude/skills/podcast-editor/scripts`.
-Proven on a 16:9 two-person Hindi podcast recut (split-screen source, bad mics) that the client approved.
+Reference episode: a podcast recut.
 
 ## Source is someone else's edited master?
 Most client episodes arrive as a freelancer's finished cut (baked split-screen, their hook, burned-in captions, name tags,
@@ -61,6 +61,14 @@ often 29.97 fps). Read `references/recut-edited-master.md` FIRST: shot map (`scr
 ## Style (what "Ranveer-level" meant to this user)
 Tight but natural pacing, clean warm voices, close-ups that follow the talker, punch-ins on emphasis, a cold open, bold gold-on-charcoal
 graphics that explain lists and numbers, chapter cards, and no dead air. Not: constant zooms, SFX on every sentence, meme inserts.
+
+## Vertical clips from the episode
+For 9:16 clips in the user's reference looks use `long-to-shorts` for cutting + the reference style for the look:
+GOLD = black & gold, giant gold keyword behind the head, gold Playfair italic key word, counter/curve/UI-card interstitials ·
+SILVER = GOLD in chrome + cyan · ECLIPSE = neon-blue marquee behind head, chartreuse tape, glitch whips · AURORA = cut-out speaker with
+gold rim glow, serif-italic headline, gold-accent pill captions · RIBBON = violet world, 3D ribbon, frosted UI cards, search-bar typing.
+Full spec, stills and build recipes: `video-editor-pro/references/reference-styles.md` (person matte: `video-studio/scripts/person_matte.py`;
+fonts Inter Display + Playfair Display in `assets/fonts`). Default GOLD.
 
 ## Gotchas
 - A/V drift: conform 29.97 sources with `fps=25` first and exact frame counts per piece (keep_render does; it also

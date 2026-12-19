@@ -11,7 +11,7 @@
 #    (a second video for the same company reuses the brand folder as is)
 # 4. writes the explainer brief skeleton into notes.md
 set -euo pipefail
-STUDIO="${VIDEO_STUDIO:-${STUDIO_ROOT:-$HOME/video-editing}}"
+STUDIO="${STUDIO_ROOT:-$HOME/video-editing}"
 SK="$(cd "$(dirname "$0")/.." && pwd)"
 CO="${1:?company slug, e.g. acme}"; KIND="${2:?explainer|ad30}"
 CO=$(echo "$CO" | tr '[:upper:] ' '[:lower:]-' | tr -cd 'a-z0-9-')

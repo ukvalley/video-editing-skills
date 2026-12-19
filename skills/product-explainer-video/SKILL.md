@@ -1,16 +1,17 @@
 ---
 name: product-explainer-video
-description: Make motion-graphics product videos for any company in the ~/video-editing studio, with no presenter or footage. Covers a 2–3 min 16:9 SaaS/product explainer and a 30 s ad (16:9 YouTube, 16:9 TV ProRes 25p, 9:16 Shorts/Reels), voiced with ElevenLabs and its word timestamps, built on toolkit/explainer.py, with multi-language/region cuts. Use when the user says "explainer video for <company>", "product video", "motion graphics video", "SaaS explainer", "30 second ad", "YouTube/TV ad", "make the same kind of video as our last explainer", or drops a company's logo/deck/screenshots in inbox/ and asks for a product video or ad.
+description: Make motion-graphics product videos for any company in the ~/video-editing studio, with no presenter or footage. Covers a 2–3 min 16:9 SaaS/product explainer and a 30 s ad (16:9 YouTube, 16:9 TV ProRes 25p, 9:16 Shorts/Reels), voiced with ElevenLabs and its word timestamps, built on toolkit/explainer.py, with multi-language/region cuts. Use when the user says "explainer video for <company>", "product video", "motion graphics video", "SaaS explainer", "30 second ad", "YouTube/TV ad", "make the same kind of video as TeleValley", or drops a company's logo/deck/screenshots in inbox/ and asks for a product video or ad.
 ---
 
 # Product explainer + ad videos (motion graphics, no presenter)
 
-This is a proven workflow for SaaS explainers and ads. One brief yields an approved script, ElevenLabs VO, word-synced
+This is the workflow behind the TeleValley videos. One brief yields an approved script, ElevenLabs VO, word-synced
 motion graphics, a 960px preview, and after approval the full render, mastering and QC. It works for any company:
 brand colours, logos, screenshots and domains come from config, not code.
 
-Reference projects: once you've made one, keep it as working code to copy from (proven so far: a 2:27 explainer with 15 bespoke
-scenes in EN / Hinglish / a Canada cut, and a 30 s ad in 16:9, 9:16 and TV 25p).
+Reference projects (working code, read them when something is unclear):
+- `projects/<project>` (2:27 explainer, 15 bespoke scenes, EN / Hinglish / .ca)
+- `projects/<project>` (30 s ad: 16:9, `scenes_916.py` 9:16, TV 25p, EN / Hinglish / .ca)
 
 Engine: `toolkit/explainer.py` (canvas, sprites, kinetic type, `X.brand()` colours) + `toolkit/explainer_fx.py`
 (momentum layer) + `toolkit/explainer_kit.py` (project loading, built-in scene types, captions, frame assembly).
@@ -39,7 +40,7 @@ English and Hinglish."* Then:
 Ask only for what the files don't already answer:
 - **Logo** (PNG/SVG, ideally mark and wordmark separately; otherwise crop them from the deck), brand colours (or take the gradient pair from the logo).
 - **Deck / manual / website.** Product story, feature names and real UI screenshots (web + mobile). Real screens beat mock-ups.
-- **Reference video.** Style to match (e.g. a SaaS explainer with a light canvas, gradient orbs, floating UI cards, kinetic type).
+- **Reference video.** Style to match (TeleValley's was the "Infinity" SaaS explainer: lavender canvas, gradient orbs, floating UI cards, kinetic type).
 - **Audience** (who buys, which industry, which country) and **the problem** in their words.
 - **Features** to show, in priority order (an explainer covers 6–8, an ad 4–6).
 - **Proof.** Numbers (3x calls, 92 %…), customer count, industries, logos. Use only real numbers from the client.
@@ -118,9 +119,9 @@ Built-in types (`toolkit/explainer_kit.py`; each has a 16:9 and a 9:16 layout, a
 
 An **anchor** is a spoken word; that element appears when the word is said. A missing anchor falls back to line timing.
 The built-ins get the template running fast. A good video also needs **2–4 bespoke scenes per product**: its signature
-flow (e.g. for a calling app: SIM → app → CRM with flowing call packets), a lead pipeline, before/after, a device moment. Write those as
-`def s_x(im, t, c)` in `scenes.py` and register them with `K.default_order({"scene_id": s_x})`. Copy patterns from your
-earlier projects' `scenes.py` files. Every beat should key off `c.w("word")`, `c.L(i)` or `c.at(f, i)`, never fixed seconds.
+flow (TeleValley: SIM → app → CRM with flowing call packets), a lead pipeline, before/after, a device moment. Write those as
+`def s_x(im, t, c)` in `scenes.py` and register them with `K.default_order({"scene_id": s_x})`. Copy patterns from the
+TeleValley `scenes.py` files. Every beat should key off `c.w("word")`, `c.L(i)` or `c.at(f, i)`, never fixed seconds.
 
 **Momentum (the user's checklist):** ~70 % meaningful motion (reveals, taps, counters, flows tied to the words) and
 ~30 % decorative (grid, network lines, rings, shapes, 3-depth particles, depth blobs, light sweeps, camera push + drift,
@@ -154,7 +155,7 @@ themselves out. Custom scenes need a portrait twin.
   matching them to spoken words, interpolating where they differ. Anchors can take alternatives: `c.w(("one", "ek"))`.
 - **Region cut (e.g. `ca`):** English with region wording, `brand.json` `regions.ca` {`web`, `app_url`, `strip_bar`}. Only
   the changed lines cost new VO.
-- `render.py --lang <code>` sets `TV_LANG` (the env var name is historical), reads
+- `render.py --lang <code>` sets `TV_LANG` (the env var name is historical and also used by the TeleValley projects), reads
   `work/vo_<code>/`, and adds a `_<code>` suffix to the outputs. `make_vo.py eleven <code>` makes that language's VO.
 
 ## Deliverable specs (`scripts/deliver.sh`)
@@ -168,7 +169,7 @@ themselves out. Custom scenes need a portrait twin.
 - Name exports `vN_<what>.mp4` (e.g. `v2_final_30s-ad_en_youtube_1080p30.mp4`). Delete superseded previews once a final
   is approved. Never overwrite an approved export.
 
-## Style defaults
+## User preferences (from the TeleValley work)
 
 - **No people.** Use pure motion graphics and real product UI, and skip the reference's stock-person shots.
 - **Continuous momentum**, ~70/30 meaningful/decorative. A frame that sits still reads as broken.
@@ -180,7 +181,7 @@ themselves out. Custom scenes need a portrait twin.
 ## Gotchas
 
 - Run ffmpeg from `ffmpeg-full` (drawtext/libass). ffmpeg 9 uses `-fps_mode`, not `-vsync`. pip is blocked: use brew for Python packages.
-- Call `K.load(P)` before `from explainer import TVA, …`, so the names bind to the brand colours. Projects that don't call `brand()` keep the default violet→blue.
+- Call `K.load(P)` before `from explainer import TVA, …`, so the names bind to the brand colours. TeleValley projects don't call `brand()`, so they keep the default violet→blue.
 - The sprite cache is keyed per scale. `X.init()` clears it, and `X.brand()` clears it too.
 - If ElevenLabs returns 401/402 for a library voice, the account is on the Free tier (library voices need Starter+).
 - `say` VO only estimates word times. Never judge sync from it, and always re-check stills after the ElevenLabs VO.

@@ -1,6 +1,6 @@
 ---
 name: video-studio
-description: Hub for every video job in the ~/video-editing studio — picks the right specialist skill (talking-head reel, podcast, long-form → shorts, motion graphics, product explainer/ad, course video, YouTube long-form, ad creative variants, cinematic beat reel, thumbnails) and holds the shared rules and scripts (ElevenLabs TTS/Scribe/voice isolation, keep-segment renderer, face-follow 9:16 reframing, transcript tools). Use at the start of ANY video request, when unsure which video skill applies, or when the user asks "what video skills do you have / what can you edit".
+description: Hub for every video job in the ~/video-editing studio — picks the right specialist skill (talking-head reel, podcast, long-form → shorts, motion graphics, product explainer/ad, course video, YouTube long-form, ad creative variants, cinematic beat reel, thumbnails; the user's GOLD/SILVER/ECLIPSE/AURORA/RIBBON reference styles) and holds the shared rules and scripts (ElevenLabs TTS/Scribe/voice isolation, keep-segment renderer, face-follow 9:16 reframing, transcript tools). Use at the start of ANY video request, when unsure which video skill applies, or when the user asks "what video skills do you have / what can you edit".
 ---
 
 # Video studio — router + shared toolbox
@@ -12,18 +12,20 @@ scripts) lives in **`video-editor-pro`** — every specialist below builds on it
 
 | The user has / wants | Skill |
 |---|---|
-| Talking-head speech footage → 9:16 reel (your channel, clients), product-ad reel with presenter | `hinglish-talking-head-reel` |
+| Talking-head speech footage → 9:16 reel (Growth Valley, clients), product-ad reel with presenter | `hinglish-talking-head-reel` |
 | A podcast / interview / panel episode (1–3 cams or a split-screen) → clean 16:9 YouTube episode | `podcast-editor` |
 | A long video (podcast, webinar, YouTube, live) → several 9:16 viral clips | `long-to-shorts` |
 | Motion graphics with no footage: logo sting, kinetic typography, intro/outro, lower-third pack, animated stats/infographic, title sequence, overlay pack for footage | `motion-graphics` |
-| SaaS / product explainer (2–3 min) or 30 s ad with VO, no presenter | `product-explainer-video` |
+| SaaS / product explainer (2–3 min) or 30 s ad with VO, no presenter | `product-explainer-video` (Growth Valley brand: `gv_paper.py`) |
 | Webpage / frontend project → cinematic product promo (Remotion, screenshots, 2.5D camera) | `video-shotcraft` |
 | Slides / PDF / course notes → narrated long-form lesson | `course-video` |
 | 16:9 YouTube video: talking head, tutorial, screen recording, vlog | `youtube-longform` |
 | Footage → many paid-ad creatives (hooks × bodies × CTAs, 9:16 / 4:5 / 1:1) for Meta/YouTube | `ad-creative-variants` |
 | Song + clips/photos, no speech (car delivery, wedding, festival, family, travel, aftermovie) | `cinematic-beat-reel` (studio pipeline) or `cinematic-reel` |
 | Thumbnail, Reels cover, YouTube A/B thumbnails | `thumbnail-designer` |
-| **Design thinking** for any talking-head / tips reel: phrase = page, key-word typography, signature transitions, full-screen cut-aways, ambient detailing, SFX density, retention rules | `video-editor-pro/references/kinetic-reel-design.md` |
+| **Look** for any podcast / interview / talking-head short: GOLD, SILVER, ECLIPSE, AURORA, RIBBON reference styles (text behind head, serif-italic key words, counters/charts/UI-card interstitials) | `video-editor-pro/references/reference-styles.md` (combine with the pipeline skill above) |
+| **3D / advanced motion effects** in a talking-head reel: orbiting cards, carousel, floating UI, 3D text behind/around the speaker, motion-tracked callouts, hand-gesture cards, camera fly-through, parallax, glass stacks, card flips, explode→assemble frameworks, 3D funnel / flowchart / graphs, masking transitions, infinite zoom, 3D split screens, 3D kinetic type, freeze frame + graphics | `video-editor-pro/references/advanced-3d-effects.md` (toolkit/fx3d.py on top of uk_gold.py) |
+| **Design thinking** for any talking-head / tips reel: phrase = page, key-word typography, signature transitions, full-screen cut-aways, ambient detailing, SFX density, retention rules (all user feedback) | `video-editor-pro/references/kinetic-reel-design.md` |
 | Anything else (trim, fix audio, re-time, convert, caption a file) | `video-editor-pro` directly |
 
 A job can chain skills: podcast → `podcast-editor` → `long-to-shorts` → `thumbnail-designer`. Say which skills you'll use in one line, then go.
@@ -32,7 +34,8 @@ A job can chain skills: podcast → `podcast-editor` → `long-to-shorts` → `t
 
 - **Projects:** `./new-project.sh <slug>` → `projects/YYYY-MM-DD_<slug>/{raw,edit,work,exports,notes.md}`. `raw/` is never modified;
   `edit/` = small reproducible decision files + scripts; `work/` = deletable intermediates; exports `vN_<what-changed>.mp4`;
-  append every version to `notes.md`. If `projects/_template` is missing, create the folders by hand.
+  append every version to `notes.md`. Older projects may be on the external drive —
+  check it's mounted; ask before moving anything. If `projects/_template` is missing, create the folders by hand.
 - **Shared assets** in `assets/` (sfx, music, fonts, brand/<client>/, luts/looks.json, broll, overlays); reusable code in `toolkit/`.
   Never copy shared assets into a project. A new client gets `assets/brand/<client>/`.
 - `export PATH=/opt/homebrew/opt/ffmpeg-full/bin:$PATH` before every ffmpeg call (drawtext/libass). ffmpeg 9: `-fps_mode`, not `-vsync`.
@@ -62,10 +65,12 @@ A job can chain skills: podcast → `podcast-editor` → `long-to-shorts` → `t
 | `keep_render.py keeps.json out.mov --size WxH` | Render a cut list (in/out, per-segment crop/zoom/src, replacement audio) with click-free micro-fades |
 | `face_track.py src.mp4 crops.json --aspect 9:16 --range a b --sheet s.jpg` | Apple-Vision face-follow reframing; locked "camera operator" framing, not jitter |
 | `studio_caption_sheet.js` (browser) | Read burned-in captions of a video inside YouTube Studio as one image sheet (SEO without project files) |
+| `person_matte.py in.mp4 matte.mov [--range a b] --sheet s.jpg` | Apple-Vision person matte (gray FFV1, frame-locked) for text-behind-subject, rim glow, cut-out speakers |
+| `track.py hands|face|point base.mov track.json` | Apple-Vision hand pose (index tip, point/pinch) / face / any-patch tracks per frame for motion-tracked graphics (fx3d `Track`) |
 | `remap_words.py keeps.json words.json out.json` | Source-time words → output-time words (for captions/graphics after a cut) |
 
 Voices (ElevenLabs): Ruhaan `siw1N9V8LmYeEWKyWBxv` (default, explainers), Prem `05QRrdNgiglhuYOaTQvw` (courses, speed 1.05),
-Saavi `H8bdWZHK2OgZwTN7ponr` (Hinglish female, ads), Viraj `bajNon13EdhNMndG3z05`. Output format `mp3_44100_128` (Starter plan).
+Saavi `H8bdWZHK2OgZwTN7ponr` (Growth Valley ads), Viraj `bajNon13EdhNMndG3z05`. Output format `mp3_44100_128` (Starter plan).
 Free local transcription: `whisper-cli -m ~/.cache/whisper-cpp/ggml-medium.bin -l hi` (hides disfluencies; drifts — transcribe per speech region).
 
 ## 4. Publishing (YouTube / LinkedIn through the user's browser)

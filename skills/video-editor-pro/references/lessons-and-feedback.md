@@ -1,4 +1,4 @@
-# Lessons & user feedback (learned on real client reels)
+# Lessons & user feedback (Growth Valley / client reels)
 
 ## User preferences (explicit feedback)
 - Wants "world's best editor" output: premium cinematic grade, rich B-roll-style motion graphics, transitions at section changes. Default to the FULL treatment unprompted.
@@ -8,13 +8,13 @@
 - Titles must sit inside safe margins (car reel v3) – check frames at the edges/UI zones.
 - Liked: Roman-script Hinglish karaoke captions, alternating punch-in framing, animated data graphics synced to spoken words, real logo end card with sheen + CTA tap.
 - Logos must be real brand assets, crisp (rebuild low-res logos with upscale_logo.py).
-- PREVIEW FIRST : send a small 540x960 preview (`compose.py --preview`, mastered like the final) to `exports/vN_preview_<what>.mp4`; the full-quality render + export happens only after the user approves it.
-- VOICE TOO QUIET on phone speakers : voice must clearly lead. Dialogue chain: highpass 90, -2 dB @250 Hz, +4 dB @3 kHz, +1.5 dB @6.5 kHz, acompressor -26 dB 4:1 makeup 6, alimiter 0.9; music bed -19 dB (was -15); SFX trimmed -2 dB; master -11 LUFS / -1.5 dBTP (was -14).
+- PREVIEW FIRST (TeleValley v1, 2026-10-16): send a small 540x960 preview (`compose.py --preview`, mastered like the final) to `exports/vN_preview_<what>.mp4`; the full-quality render + export happens only after the user approves it.
+- VOICE TOO QUIET on phone speakers (TeleValley v1): voice must clearly lead. Dialogue chain: highpass 90, -2 dB @250 Hz, +4 dB @3 kHz, +1.5 dB @6.5 kHz, acompressor -26 dB 4:1 makeup 6, alimiter 0.9; music bed -19 dB (was -15); SFX trimmed -2 dB; master -11 LUFS / -1.5 dBTP (was -14).
 
 ## Footage rules
 - Speaker retakes lines 2–3×: transcribe EVERY speech region, build a take table, keep the LAST clean take, drop false starts, stumbles and stray "accha".
 - Run a filler/stutter check on the final cut (silence-gated chunks re-transcribed) – found "ek ek ek ek" after v2.
-- Room light colour casts (magenta/purple LEDs): neutralise with colorbalance BEFORE the studio grade.
+- Room light colour casts (TeleValley magenta/purple): neutralise with colorbalance BEFORE the studio grade.
 
 ## Technical gotchas
 - `export PATH=/opt/homebrew/opt/ffmpeg-full/bin:$PATH` — default ffmpeg lacks drawtext/libass.
@@ -41,15 +41,21 @@
 - `qc.py --lufs -11` for deliberate talking-head masters; `--tp -2.2` keeps AAC under −1 dBTP at −11 LUFS.
 - Burned-in text in someone else's master: `podcast-editor/scripts/detect_baked.py` (yellow + dark-gradient modes); re-run on the final.
 
-## Personal-brand tips reels (Nov 2026) — full rules in kinetic-reel-design.md
-- A first pass with only 3D effects was called "very basic": the fix was word-synced paper pictograms (`studio/toolkit/uk_paper.py`,
-  `uk_paper_kit.py`) + a finishing layer (`uk_v3.py`: punch-ins on key words, word-pop captions, line-change transitions, grade).
+## Reference styles (2026-11-13)
+The user gave 5 reference edits and wants new podcast/talking-head videos edited like them: GOLD, SILVER, ECLIPSE, AURORA, RIBBON.
+Spec + recipes: `reference-styles.md`. Default GOLD. Fonts Inter Display + Playfair Display are installed in `assets/fonts`.
+
+## Personal-brand tips reels (Nov 13–17 2026) — see kinetic-reel-design.md for the full design rules
+- First pass of the offer series was called "very basic": the fix was word-synced paper pictograms (`toolkit/uk_paper.py`,
+  `uk_paper_kit.py`) + a finishing layer (`toolkit/uk_v3.py`: punch-ins, word-pop captions, line-change transitions, grade).
 - "I'm continuously seeing my face": add full-screen cut-aways (`PK.big`, `PK.numcut`, `tiers`, `bars`, `stairs`, `calc`) —
-  ~60–70 % speaker, 4–8 cuts per 25–30 s, 1.2–4 s each, an early cut-away within ~5 s.
-- Static cards on paper looked plain: give every full screen ambient detailing (lead dot + trail, sparkles, coins, brush ring,
-  splash, ghost shapes, hand-written notes — `_deco` in uk_paper_kit).
-- Hook card in the first second, count-up numbers, thin progress bar on top, "Save karo" end line.
-- Elements come and go in 1–3 s; a number stuck on screen for 6 s was disliked.
-- Covers from the normal frame with eyes to camera (never a cut-out). Check who presents before branding the end card.
-- YouTube Studio automation: fill SEO + upload the vertical cover via the hidden `file-loader` input; publish drafts via Edit draft →
-  Visibility → Public, and wait 30–60 s between publishes (rapid automation triggered "Something went wrong").
+  ~60–70 % speaker, 4–8 cuts per 25–30 s, 1.2–4 s each, early cut-away within ~5 s.
+- "Add detailing like the Growth Valley MG reels": ambient lead dot + trail, sparkles, coins, brush ring, splash, ghost shapes,
+  hand-written notes on every full screen (`_deco` in uk_paper_kit).
+- Hook card in the first second, count-up numbers, yellow progress bar, "Save karo" end line.
+- Scribe transcript (`eleven.py stt`) per raw file → `toolkit/uk_keeps.py` micro-cuts; DROP_IDX for retakes.
+- Cover per reel from the normal frame with eyes to camera; second-presenter reels use that presenter's wordmark.
+- YouTube Studio: fill SEO + upload the vertical cover via the hidden `file-loader` input; publish drafts via Edit draft →
+  Visibility → Public; wait 30–60 s between publishes (fast automation triggered "Something went wrong").
+- Reference reel 2026-11-17 (agency intro): phrase = page, giant key word + tiny connectors around the speaker, one signature
+  transition (energy streak + halftone ring + pixel scatter), mid-reel full-screen B-roll, ~2.5 SFX per second.

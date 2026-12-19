@@ -31,6 +31,13 @@ Work inside the long video's project (`edit/shorts/<nn>_<slug>/`, exports `expor
 - Render: `taskpolicy -b nice -n 19 python3 $V/keep_render.py edit/shorts/<nn>/keeps.json work/short_<nn>_base.mov --size 1080x1920 --fps 30 --crops edit/shorts/<nn>/crops.json`
   (add `"audio": "work/iso.wav"` to keeps.json if the episode was isolated). Alternate punch-ins (`"zoom": 1.12`) at every jump cut.
 ## 3. Finish (same look as `hinglish-talking-head-reel`)
+- **User reference styles** — when the user names one or asks for the premium podcast-clip look, take captions, titles, graphics,
+  transitions and sound from it instead of the bullets below:
+  GOLD = black & gold, giant gold keyword behind the head, gold Playfair italic key word, counter/curve/UI-card interstitials ·
+  SILVER = GOLD in chrome + cyan · ECLIPSE = neon-blue marquee behind head, chartreuse tape, glitch whips · AURORA = cut-out speaker with
+  gold rim glow, serif-italic headline, gold-accent pill captions · RIBBON = violet world, 3D ribbon, frosted UI cards, search-bar typing.
+  Full spec, stills and build recipes: `video-editor-pro/references/reference-styles.md` (person matte: `video-studio/scripts/person_matte.py`;
+  fonts Inter Display + Playfair Display in `assets/fonts`). Default GOLD.
 - Captions: `remap_words.py` → hand-romanise Hinglish (English words in English spelling) → `captions_ass.py --style karaoke --uppercase
   --words-per-line 3 --position 0.7 --playres 1080x1920` (Montserrat Black, yellow active word). Keep captions in y 1150–1400 (UI-safe).
 - **Hook title** for the first 2–3 s in the top zone (y 260–520): 3–6 words, bold, brand-yellow highlight — the clip's promise, not its first line.

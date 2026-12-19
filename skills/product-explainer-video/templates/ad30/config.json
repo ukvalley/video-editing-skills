@@ -1,7 +1,7 @@
 {
   "kind": "ad",
   "brand": "assets/brand/acme",
-  "music": "assets/music/hype_120bpm.wav",
+  "music": "assets/music/gv_hype_120bpm.wav",
   "music_drop": 16.0,
   "beat": 0.5,
   "bpm": 120,
