@@ -78,7 +78,7 @@ Start every job with **`video-studio`** — it reads the request and routes it t
 | [`podcast-editor`](skills/podcast-editor) | Podcast → YouTube episode: voice isolation, automatic filler/stutter/false-start cuts with a reviewable report, auto multicam, cold open, chapters. Recuts someone else's edited master too: shot map, burned-in caption detection, 29.97 → 25 conform, content edit |
 | [`long-to-shorts`](skills/long-to-shorts) | Long video → viral clips: transcript-scored candidates, Apple-Vision face-follow reframing, captions, hook titles |
 | [`motion-graphics`](skills/motion-graphics) | Logo stings, kinetic typography, animated data, lower-third packs, transparent overlay packs — code-rendered, crisp |
-| [`signature-motion`](skills/signature-motion) | Showreel-grade motion films from code: one hero shape carries a story through connected scenes (kinetic type, 3D tiles, liquid metal, character, logo sign-off) with real motion blur and an original beat-synced score + SFX. 16:9, 9:16, 1:1. Also needs Node, Chrome and Playwright |
+| [`signature-motion`](skills/signature-motion) | Showreel-grade motion films from code: one hero shape carries a story through connected scenes (kinetic type, 3D tiles, liquid metal, character, logo sign-off) with real motion blur and an original beat-synced score + SFX. 16:9, 9:16, 1:1. |
 | [`product-explainer-video`](skills/product-explainer-video) | 2–3 min SaaS explainers and 30 s ads (YouTube, Reels, TV) with ElevenLabs VO and word-synced scenes, multi-language |
 | [`course-video`](skills/course-video) | Slides/PDF → narrated lesson, each part revealed on its spoken cue |
 | [`youtube-longform`](skills/youtube-longform) | Talking head + screen recording: cursor zooms, PiP, retention pacing, chapters, end screen |
@@ -94,7 +94,7 @@ Requirements: macOS, [Claude Code](https://claude.com/claude-code), Homebrew.
 ```bash
 git clone https://github.com/ukvalley/video-editing-skills.git
 cd video-editing-skills
-./setup.sh            # installs ffmpeg-full, numpy, pillow, whisper-cpp; links the skills; creates the studio
+./setup.sh            # installs ffmpeg-full, numpy, scipy, pillow, whisper-cpp, Node, Chrome, Playwright; links the skills; creates the studio
 ```
 
 `setup.sh` links every skill into `~/.claude/skills/`, creates a studio folder at `~/video-editing` (override with `VIDEO_STUDIO=/path ./setup.sh`),

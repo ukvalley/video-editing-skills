@@ -26,9 +26,17 @@ say "linked $(ls -d "$REPO"/skills/*/ | wc -l | tr -d ' ') skills into $SKILLS_D
 if ! command -v brew >/dev/null; then
   echo "Homebrew is required: https://brew.sh" >&2; exit 1
 fi
-for f in ffmpeg-full numpy pillow whisper-cpp; do
+for f in ffmpeg-full numpy scipy pillow whisper-cpp; do
   brew list "$f" >/dev/null 2>&1 || { say "brew install $f"; brew install "$f"; }
 done
+# Node 18+ and Google Chrome: the signature-motion renderer (an existing install is kept)
+node_ok() { command -v node >/dev/null && [[ "$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)" -ge 18 ]]; }
+node_ok || { say "brew install node"; brew install node || true; hash -r; }
+node_ok || say "signature-motion needs Node 18+; 'node' on your PATH is missing or older. Update it, then re-run ./setup.sh"
+if [[ ! -d "/Applications/Google Chrome.app" && ! -d "$HOME/Applications/Google Chrome.app" ]]; then
+  say "brew install --cask google-chrome"
+  brew install --cask google-chrome || say "could not install Chrome; signature-motion needs it: https://www.google.com/chrome/"
+fi
 command -v swiftc >/dev/null || say "optional: xcode-select --install (swiftc, for face-follow reframing)"
 
 # 3. studio folder (never overwrites your files)
@@ -36,6 +44,13 @@ say "studio: $STUDIO"
 mkdir -p "$STUDIO"
 rsync -a --ignore-existing "$REPO/studio/" "$STUDIO/"
 chmod +x "$STUDIO/new-project.sh"
+
+# Playwright drives the installed Chrome, so its own browser download is skipped
+if [[ ! -d "$STUDIO/node_modules/playwright" ]] && node_ok; then
+  say "npm install playwright (in the studio folder)"
+  (cd "$STUDIO" && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --save-dev --no-fund --no-audit playwright) \
+    || say "could not install Playwright; retry later: cd \"$STUDIO\" && npm i -D playwright"
+fi
 
 # 4. open-source fonts (SIL OFL 1.1)
 F="$STUDIO/assets/fonts"; mkdir -p "$F"

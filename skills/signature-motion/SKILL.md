@@ -16,6 +16,7 @@ A small motion studio in code: an engine that draws any instant of the film exac
 | `engine/acts.js` | The source and options of every act (one comment line each) |
 
 ## Requirements (first use only)
+On macOS the repo's `setup.sh` installs all of this. Otherwise:
 Google Chrome, Node 18+, `ffmpeg` on PATH, Python with `numpy` and `scipy`, and Playwright installed in the studio folder (`npm i -D playwright`; it drives the installed Chrome, so no browser download is needed). Fonts named in `config.json` must exist in the studio. Tested on Windows 11; macOS paths are in place but untested.
 
 ## Why it looks expensive
