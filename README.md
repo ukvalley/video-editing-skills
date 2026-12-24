@@ -5,7 +5,7 @@
 <h1 align="center">Video Editing Skills for Claude</h1>
 
 <p align="center">
-  <b>14 production-tested skills that turn Claude Code into a full video studio:</b><br>
+  <b>15 production-tested skills that turn Claude Code into a full video studio:</b><br>
   podcasts · reels · shorts · motion graphics · product explainers · courses · YouTube · ad creatives · thumbnails
 </p>
 
@@ -78,6 +78,7 @@ Start every job with **`video-studio`** — it reads the request and routes it t
 | [`podcast-editor`](skills/podcast-editor) | Podcast → YouTube episode: voice isolation, automatic filler/stutter/false-start cuts with a reviewable report, auto multicam, cold open, chapters. Recuts someone else's edited master too: shot map, burned-in caption detection, 29.97 → 25 conform, content edit |
 | [`long-to-shorts`](skills/long-to-shorts) | Long video → viral clips: transcript-scored candidates, Apple-Vision face-follow reframing, captions, hook titles |
 | [`motion-graphics`](skills/motion-graphics) | Logo stings, kinetic typography, animated data, lower-third packs, transparent overlay packs — code-rendered, crisp |
+| [`signature-motion`](skills/signature-motion) | Showreel-grade motion films from code: one hero shape carries a story through connected scenes (kinetic type, 3D tiles, liquid metal, character, logo sign-off) with real motion blur and an original beat-synced score + SFX. 16:9, 9:16, 1:1. Also needs Node, Chrome and Playwright |
 | [`product-explainer-video`](skills/product-explainer-video) | 2–3 min SaaS explainers and 30 s ads (YouTube, Reels, TV) with ElevenLabs VO and word-synced scenes, multi-language |
 | [`course-video`](skills/course-video) | Slides/PDF → narrated lesson, each part revealed on its spoken cue |
 | [`youtube-longform`](skills/youtube-longform) | Talking head + screen recording: cursor zooms, PiP, retention pacing, chapters, end screen |

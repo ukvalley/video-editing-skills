@@ -15,6 +15,7 @@ scripts) lives in **`video-editor-pro`** — every specialist below builds on it
 | Talking-head speech footage → 9:16 reel (Growth Valley, clients), product-ad reel with presenter | `hinglish-talking-head-reel` |
 | A podcast / interview / panel episode (1–3 cams or a split-screen) → clean 16:9 YouTube episode | `podcast-editor` |
 | A long video (podcast, webinar, YouTube, live) → several 9:16 viral clips | `long-to-shorts` |
+| **Showreel-grade motion film** with no footage: brand film, launch/teaser, logo story, animated ad, "same quality as the Claude showreel" (hero shape, connected scenes, 3D, original beat-synced music + SFX; 16:9, 9:16, 1:1) | `signature-motion` |
 | Motion graphics with no footage: logo sting, kinetic typography, intro/outro, lower-third pack, animated stats/infographic, title sequence, overlay pack for footage | `motion-graphics` |
 | SaaS / product explainer (2–3 min) or 30 s ad with VO, no presenter | `product-explainer-video` (Growth Valley brand: `gv_paper.py`) |
 | Webpage / frontend project → cinematic product promo (Remotion, screenshots, 2.5D camera) | `video-shotcraft` |

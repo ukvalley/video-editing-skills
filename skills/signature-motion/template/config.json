@@ -1,0 +1,8 @@
+{
+  "w": 1920, "h": 1080, "fps": 60, "bpm": 128, "beats": 32,
+  "cuts": [13, 14, 15, 16, 20],
+  "still": [[15.3, 15.98], [28.7, 29.6], [31, 32]],
+  "palette": { "base": "#FFC1E0", "hero": "#FF3F22", "cool": "#2337FF", "warm": "#FFD23F", "ink": "#15110F", "paper": "#FFFFFF", "soft": "#A9D8FF" },
+  "fonts": { "display": "assets/fonts/Anton-Regular.ttf", "text": "assets/fonts/Montserrat-ExtraBold.ttf" },
+  "images": {}
+}
